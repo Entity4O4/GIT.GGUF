@@ -1238,6 +1238,12 @@ jobs:
             sleep 1
           done
 
+      - name: Debug secret
+        env:
+          TUNNEL_TOKEN: ${{ secrets.TUNNEL_TOKEN }}
+        run: |
+          echo "Token length: $(echo -n "$TUNNEL_TOKEN" | wc -c)"
+
       - name: Expose via Named Tunnel
         run: |
-           cloudflared tunnel --no-autoupdate --token ${{ secrets.TUNNEL_TOKEN }}   
+          cloudflared tunnel --no-autoupdate --token ${{ secrets.TUNNEL_TOKEN }}   
