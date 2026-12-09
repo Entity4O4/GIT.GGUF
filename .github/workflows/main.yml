@@ -1242,3 +1242,7 @@ jobs:
         run: |
           cloudflared tunnel --no-autoupdate --token ${{ secrets.TUNNEL_TOKEN }} &
                  sleep 15
+
+      - name: Keep runner alive
+        run: |
+                sleep 21000   
