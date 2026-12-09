@@ -1238,11 +1238,6 @@ jobs:
             sleep 1
           done
 
-      - name: Expose via Cloudflare Tunnel
+      - name: Expose via Named Tunnel
         run: |
-          cloudflared tunnel --no-autoupdate --token ${{ secrets.TUNNEL_TOKEN }} &
-                 sleep 15
-
-      - name: Keep runner alive
-        run: |
-                sleep 21000   
+           cloudflared tunnel --no-autoupdate --token ${{ secrets.TUNNEL_TOKEN }}   
