@@ -1246,4 +1246,4 @@ jobs:
 
       - name: Expose via Named Tunnel
         run: |
-          cloudflared tunnel --no-autoupdate --token ${{ secrets.TUNNEL_TOKEN }}   
+          cloudflared tunnel run --no-autoupdate --token ${{ secrets.TUNNEL_TOKEN }}   
